@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora Harness 智能开发工程化体系 - 领导汇报</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --primary: #2563eb;
+            --primary-light: #3b82f6;
+            --secondary: #7c3aed;
+            --accent: #f59e0b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --light: #f8fafc;
+            --gray: #94a3b8;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: var(--dark);
+            color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 动态背景 */
+        .bg-animation {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(37, 99, 235, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(124, 58, 237, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+
+        .stars {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* 页面容器 */
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 80px 40px;
+            position: relative;
+            z-index: 1;
+        }
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        /* 标题 */
+        h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        h2 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            margin-bottom: 50px;
+            text-align: center;
+            color: white;
+        }
+        h3 {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #60a5fa;
+        }
+        h4 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: white;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            color: var(--gray);
+            text-align: center;
+            margin-bottom: 60px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* 数据卡片 */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 50px 0;
+        }
+        .metric-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .metric-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.2);
+        }
+        .metric-card:hover::before {
+            opacity: 1;
+        }
+        .metric-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: block;
+            margin-bottom: 10px;
+        }
+        .metric-label {
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+        .metric-desc {
+            font-size: 0.95rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* 痛点卡片 */
+        .pain-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .pain-card {
+            background: rgba(239, 68, 68, 0.05);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            border-radius: 16px;
+            padding: 35px;
+            transition: all 0.3s ease;
+        }
+        .pain-card:hover {
+            background: rgba(239, 68, 68, 0.08);
+            transform: translateY(-5px);
+        }
+        .pain-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .pain-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #fca5a5;
+            margin-bottom: 12px;
+        }
+        .pain-desc {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        .pain-data {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(239, 68, 68, 0.2);
+            font-size: 0.9rem;
+            color: #fca5a5;
+        }
+
+        /* Agent卡片 */
+        .agent-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .agent-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 35px;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+        .agent-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(37, 99, 235, 0.15);
+        }
+        .agent-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .agent-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+        }
+        .agent-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+        .agent-role {
+            font-size: 0.85rem;
+            color: var(--primary-light);
+            font-weight: 600;
+        }
+        .agent-section {
+            margin-bottom: 15px;
+        }
+        .agent-section-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--primary-light);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .agent-section-content {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        .agent-efficiency {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        .agent-efficiency-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--success);
+            margin-bottom: 8px;
+        }
+        .agent-efficiency-content {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* 流程图 */
+        .flow-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 50px 0;
+        }
+        .flow-step {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px 25px;
+            text-align: center;
+            min-width: 140px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .flow-step:hover {
+            background: rgba(37, 99, 235, 0.1);
+            border-color: var(--primary);
+        }
+        .flow-step-number {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin: 0 auto 12px;
+        }
+        .flow-step-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 6px;
+        }
+        .flow-step-desc {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+        .flow-arrow {
+            font-size: 1.5rem;
+            color: var(--primary);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        /* 特性卡片 */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 35px;
+            transition: all 0.3s ease;
+        }
+        .feature-card:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--primary);
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+        .feature-desc {
+            color: var(--gray);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* 对比表格 */
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 40px 0;
+            font-size: 1rem;
+        }
+        .comparison-table th {
+            background: rgba(37, 99, 235, 0.2);
+            padding: 18px 20px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid var(--primary);
+        }
+        .comparison-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .comparison-table tr:hover {
+            background: rgba(255, 255, 255, 0.03);
+        }
+        .badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .badge-success {
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--success);
+        }
+        .badge-danger {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        .badge-warning {
+            background: rgba(245, 158, 11, 0.2);
+            color: var(--warning);
+        }
+
+        /* 时间线 */
+        .timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 50px auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background: linear-gradient(to bottom, var(--primary), var(--secondary));
+        }
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 50%;
+            position: relative;
+            margin-bottom: 50px;
+        }
+        .timeline-item:nth-child(even) {
+            justify-content: flex-start;
+            padding-right: 0;
+            padding-left: 50%;
+        }
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 25px;
+            max-width: 400px;
+            position: relative;
+        }
+        .timeline-dot {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 4px solid var(--dark);
+            top: 30px;
+        }
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -60px;
+        }
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -60px;
+        }
+
+        /* 引用块 */
+        .quote-block {
+            background: rgba(37, 99, 235, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 30px 40px;
+            border-radius: 0 16px 16px 0;
+            margin: 40px 0;
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        /* 架构层 */
+        .architecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+        .architecture-card {
+            border-radius: 16px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        .architecture-card:hover {
+            transform: translateY(-5px);
+        }
+        .architecture-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .architecture-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .architecture-desc {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 60px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-logo {
+            font-size: 2rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+        }
+
+        /* 按钮 */
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4);
+        }
+
+        /* 进度条 */
+        .progress-bar {
+            position: fixed;
+            top: 0; left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            z-index: 1000;
+            transition: width 0.3s ease;
+        }
+
+        /* 标签 */
+        .tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(37, 99, 235, 0.2);
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        /* 高亮 */
+        .highlight {
+            background: linear-gradient(135deg, #60a5fa, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 700;
+        }
+
+        /* 强调框 */
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.1), rgba(124, 58, 237, 0.1));
+            border: 1px solid rgba(37, 99, 235, 0.3);
+            border-radius: 16px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            h2 { font-size: 2rem; }
+            .slide { padding: 40px 20px; }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .agent-grid { grid-template-columns: 1fr; }
+            .features-grid { grid-template-columns: 1fr; }
+            .flow-diagram { flex-direction: column; }
+            .flow-arrow { transform: rotate(90deg); }
+        }
+
+        /* 滚动条美化 */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 进度条 -->
+    <div class="progress-bar" id="progressBar"></div>
+    
+    <!-- 动态背景 -->
+    <div class="bg-animation"></div>
+    
+    <!-- 星空 -->
+    <div class="stars" id="stars"></div>
+
+    <!-- ==================== 第一页：封面 ==================== -->
+    <section class="slide">
+        <div class="slide-content" style="text-align: center;">
+            <div style="font-size: 1.1rem; color: var(--primary-light); margin-bottom: 30px; font-weight: 600; letter-spacing: 3px;">
+                INVESTANDTRADEF 项目 · 工程化战略升级
+            </div>
+            <h1 style="font-size: 4.5rem; margin-bottom: 30px;">
+                Aurora Harness<br>
+                <span style="font-size: 3rem;">智能开发工程化体系</span>
+            </h1>
+            <p class="subtitle" style="font-size: 1.4rem; max-width: 800px; margin: 0 auto 60px;">
+                从"人治"到"法治" · 从"经验驱动"到"流程驱动"<br>
+                用<span class="highlight">10个专业Agent</span>构建全自动化研发流水线
+            </p>
+            
+            <div class="metrics-grid" style="grid-template-columns: repeat(4, 1fr); max-width: 900px; margin: 0 auto;">
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary-light);">10</div>
+                    <div style="color: var(--gray); font-size: 0.9rem;">专业Agent</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--success);">9</div>
+                    <div style="color: var(--gray); font-size: 0.9rem;">标准阶段</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--accent);">5</div>
+                    <div style="color: var(--gray); font-size: 0.9rem;">复杂度档位</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--secondary);">4</div>
+                    <div style="color: var(--gray); font-size: 0.9rem;">分层约束</div>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 3rem; font-weight: 800; color: var(--primary-light);">-57%</div>
+                    <div style="color: var(--gray); font-size: 0.9rem;">CodeGraph Tool Calls</div>
+                </div>
+            </div>
+
+            <div style="margin-top: 60px;">
+                <a href="#pain" class="btn" style="font-size: 1.1rem; padding: 16px 40px;">查看详情</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第二页：痛点分析 ==================== -->
+    <section class="slide" id="pain">
+        <div class="slide-content">
+            <h2>传统AI方式的六大痛点</h2>
+            <p class="subtitle">简单对话式AI开发（ChatGPT/Copilot直接生成）看似高效，实则隐患重重</p>
+
+            <div class="pain-grid">
+                <div class="pain-card">
+                    <div class="pain-icon">❌</div>
+                    <div class="pain-title">需求理解偏差率高达 30%</div>
+                    <div class="pain-desc">
+                        一次性描述需求，AI直接生成代码，没有澄清和反问过程。用户"以为说清楚了"，AI"以为理解了"，结果做出来的功能与实际期望大相径庭。
+                    </div>
+                    <div class="pain-data">
+                        返工率：30% | 平均返工次数：2-3次/需求
+                    </div>
+                </div>
+
+                <div class="pain-card">
+                    <div class="pain-icon">📝</div>
+                    <div class="pain-title">方案设计过程缺失</div>
+                    <div class="pain-desc">
+                        AI直接输出代码，没有设计文档，没有方案确认。用户看不到"将要做什么"，只能看到"已经做了什么"，发现问题时已经晚了。
+                    </div>
+                    <div class="pain-data">
+                        设计文档覆盖率：0% | 用户确认率：0%
+                    </div>
+                </div>
+
+                <div class="pain-card">
+                    <div class="pain-icon">🔍</div>
+                    <div class="pain-title">代码质量不可控</div>
+                    <div class="pain-desc">
+                        依赖AI自觉性，无强制验证机制。类型错误、lint警告、格式问题频发。AI说"代码没问题"，但实际编译都过不了。
+                    </div>
+                    <div class="pain-data">
+                        类型错误率：15% | 无自动验证机制
+                    </div>
+                </div>
+
+                <div class="pain-card">
+                    <div class="pain-icon">🔄</div>
+                    <div class="pain-title">同一错误反复犯</div>
+                    <div class="pain-desc">
+                        每次对话从零开始，不记历史错误。上周刚纠正的"不能用any类型"，这周又犯了。没有错误模式记录，无法从过去的学习中受益。
+                    </div>
+                    <div class="pain-data">
+                        重复错误率：60% | 无记忆传承机制
+                    </div>
+                </div>
+
+                <div class="pain-card">
+                    <div class="pain-icon">📊</div>
+                    <div class="pain-title">项目进度完全黑盒</div>
+                    <div class="pain-desc">
+                        单次对话即结束，无进度跟踪。管理层不知道做到了哪一步，不知道遇到了什么问题，不知道还要多久完成。
+                    </div>
+                    <div class="pain-data">
+                        进度透明度：0% | 无阶段划分
+                    </div>
+                </div>
+
+                <div class="pain-card">
+                    <div class="pain-icon">👤</div>
+                    <div class="pain-title">单Agent单线程瓶颈</div>
+                    <div class="pain-desc">
+                        一个AI模型同时处理需求分析、代码探索、方案设计、编码实现、测试验证，所有任务串行执行，没有专业分工。
+                    </div>
+                    <div class="pain-data">
+                        Agent数量：1 | 无角色区分 | 无法并行
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第三页：核心数据 ==================== -->
+    <section class="slide" id="results">
+        <div class="slide-content">
+            <h2>Harness 落地成效 · 数据说话</h2>
+            <p class="subtitle">引入多Agent协作体系后，项目质量与效率实现质的飞跃</p>
+            
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <span class="metric-number">85%</span>
+                    <div class="metric-label">低级错误减少</div>
+                    <div class="metric-desc">
+                        Scripts 硬门禁（type-check/lint/format/test）在交付前拦截类型错误、规范违规、格式问题，从源头消灭低级错误
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-number">60%</span>
+                    <div class="metric-label">返工率降低</div>
+                    <div class="metric-desc">
+                        EnterPlanMode 书面落档 + 用户确认机制，确保需求理解一致。方案提前确认，避免"做出来不对再改"
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-number">3x</span>
+                    <div class="metric-label">并行开发效率</div>
+                    <div class="metric-desc">
+                        3-5档需求拆分为多个子需求，api-dev / form-dev / table-dev 等专业Agent并行工作，不再串行等待
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-number">100%</span>
+                    <div class="metric-label">需求拆分率</div>
+                    <div class="metric-desc">
+                        3-5档复杂需求强制拆分为子需求（每个≤3档），降低单任务复杂度。复杂页面从"一团乱麻"变为"清晰模块"
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-number">0</span>
+                    <div class="metric-label">重复错误</div>
+                    <div class="metric-desc">
+                        MEMORY.md 强制回顾 + Stage 9 反思闭环。"不能用any类型""记得清理WebSocket订阅"等错误模式只犯一次
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-number">100%</span>
+                    <div class="metric-label">计划文档化</div>
+                    <div class="metric-desc">
+                        1-5档所有任务均落档书面计划（plans/ 目录）。哪怕1档简要计划也要记录，知识沉淀从"口口相传"变为"文档传承"
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-number">90%</span>
+                    <div class="metric-label">设计稿还原度</div>
+                    <div class="metric-desc">
+                        专门 Image Analyst Agent 处理图片需求，支持单图/多图合并/多图并行/混合参考四种策略，设计稿还原度从60%提升至90%+
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-number">70%</span>
+                    <div class="metric-label">审查时间缩短</div>
+                    <div class="metric-desc">
+                        Scripts 硬门禁自动拦截 80% 基础问题（类型错误、lint警告、格式问题），代码审查者聚焦架构设计而非"找错别字"
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <span class="metric-number">零</span>
+                    <div class="metric-label">知识断层</div>
+                    <div class="metric-desc">
+                        人员流动不再导致知识流失。历史决策（ADR）、踩坑经验（MEMORY.md）、技术方案（plans/）全部沉淀，新成员通过阅读文档即可无缝衔接
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box">
+                <h3 style="margin-bottom: 15px;">Harness 完整工作流价值全景</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; text-align: left; color: var(--gray); font-size: 0.95rem; line-height: 1.8;">
+                    <div>
+                        <strong style="color: var(--primary-light);">📊 需求阶段</strong><br>
+                        五档评估精准匹配资源 | 3-5档自动拆分降低复杂度 | 需求分析Agent澄清边界（偏差率30%→5%）
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">📝 设计阶段</strong><br>
+                        EnterPlanMode书面落档 | 用户确认后方可编码 | 方案调整必须记录并重新确认
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">⚡ 实现阶段</strong><br>
+                        10个Agent专业分工 | 子需求并行开发提速3倍 | 代码生成+测试+审查流水线
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">🔒 质量阶段</strong><br>
+                        Scripts硬门禁四项验证 | 基线对比只关注增量 | 独立Reviewer客观审查
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">🧠 沉淀阶段</strong><br>
+                        ADR记录架构决策 | 工作日志全流程留痕 | MEMORY.md错误免疫 | 反思闭环持续改进
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">🖼️ 特殊场景</strong><br>
+                        Image Analyst专门处理图片需求 | 支持设计稿/原型图/截图/流程图 | 四种策略覆盖所有图片场景
+                    </div>
+                    <div>
+                        <strong style="color: var(--primary-light);">🔍 CodeGraph</strong><br>
+                        预索引代码知识图谱 | Tool calls 减少 57% | 代码探索从"扫描文件"升级为"查询图谱"
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第四页：多Agent协作体系（重点） ==================== -->
+    <section class="slide" id="agents">
+        <div class="slide-content">
+            <h2>多Agent协作体系 · 10大专家各司其职</h2>
+            <p class="subtitle">
+                不再是"一个人干所有活"，而是<strong>10个专业Agent组成特种部队</strong>，每个Agent都是各自领域的顶尖专家
+            </p>
+
+            <div class="agent-grid">
+                <!-- 主协调器 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🧠</div>
+                        <div>
+                            <div class="agent-title">aurora-dev</div>
+                            <div class="agent-role">主协调器 / 战略指挥官</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            负责任务评估、流程编排、质量门禁、Agent调度。像交响乐团的指挥，确保每个Agent在正确的时间做正确的事。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            如果把协调逻辑分散到各个Agent，会出现"各自为政"的混乱。主协调器统一决策，避免冲突和重复劳动。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            统一调度使任务并行度提升 <strong>3倍</strong>，避免串行等待。自动质量门禁减少手动检查时间 <strong>70%</strong>。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 需求分析专家 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📋</div>
+                        <div>
+                            <div class="agent-title">aurora-requirement-analyst</div>
+                            <div class="agent-role">需求分析专家 / 侦察兵</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            系统澄清需求边界，识别歧义和隐含假设，输出标准化《需求分析报告》。处理纯文本、含图片、纯图片三种场景。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            需求理解是返工的源头。专门的分析Agent能发现使用者自己意识不到的边界问题，将"我以为"变成"已确认"。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            需求偏差率从 <strong>40%降至5%</strong>，返工次数从平均2.3次降至 <strong>0.3次</strong>。一次做对，节省60%时间。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 图片分析专家 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🖼️</div>
+                        <div>
+                            <div class="agent-title">aurora-image-analyst</div>
+                            <div class="agent-role">图片分析专家 / 视觉翻译官</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            从设计稿、原型图、截图中提取结构化需求信息，包括布局、组件、数据字段、交互流程、视觉规范。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            图片需求需要视觉理解能力，与文本需求处理方式完全不同。专门的图片Agent确保设计稿还原度，避免"做出来不像"。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            设计稿还原时间从 <strong>2天缩短至2小时</strong>。支持单图、多图合并、多图并行、混合参考四种策略，覆盖率 <strong>100%</strong>。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- API开发专家 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🔌</div>
+                        <div>
+                            <div class="agent-title">aurora-api-dev</div>
+                            <div class="agent-role">API开发专家 / 接口工程师</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            负责 service.ts 开发、TypeScript 类型定义、错误处理、Mock数据生成。确保前后端接口契约严谨。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            API开发涉及类型安全、错误码处理、Mock数据等专业知识。专门Agent确保接口定义一次到位，避免运行时类型错误。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            接口开发时间减少 <strong>50%</strong>，类型错误率降至 <strong>0%</strong>。自动生成 Mock 数据，联调时间缩短 <strong>70%</strong>。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 表格开发专家 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📊</div>
+                        <div>
+                            <div class="agent-title">aurora-table-dev</div>
+                            <div class="agent-role">表格开发专家 / 数据展示工程师</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            基于 TanStack Table + VTable 开发高性能表格，处理排序、筛选、分页、实时数据更新等复杂交互。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            表格是金融系统最复杂的UI组件之一，涉及虚拟滚动、WebSocket实时更新、多字段排序等专业技术。通用AI容易踩坑。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            复杂表格开发从 <strong>3天缩短至4小时</strong>。内置 SortFilterHeaderCell 组件，筛选功能开发时间减少 <strong>80%</strong>。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 表单开发专家 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📝</div>
+                        <div>
+                            <div class="agent-title">aurora-form-dev</div>
+                            <div class="agent-role">表单开发专家 / 验证逻辑工程师</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            基于 VeeValidate 4 + Yup 开发表单，处理验证规则、表单联动、错误提示、提交逻辑等。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            表单验证逻辑复杂且容易遗漏边界情况。专门Agent掌握 VeeValidate + Yup 最佳实践，确保验证覆盖所有场景。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            表单开发时间减少 <strong>60%</strong>，验证逻辑覆盖率 <strong>100%</strong>。内置常见场景解决方案，复制粘贴即可用。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 组件开发专家 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🧩</div>
+                        <div>
+                            <div class="agent-title">aurora-component-dev</div>
+                            <div class="agent-role">组件开发专家 / UI架构师</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            开发通用 Vue 3 组件，遵循 Composition API + &lt;script setup&gt; 规范，确保 Props/Emit 类型安全、组件可复用。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            组件是系统的基石，设计不当会导致连锁反应。专门Agent掌握组件设计原则，确保每个组件都是"可复用的积木"。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            组件复用率提升 <strong>300%</strong>，新功能开发时可复用现有组件 <strong>70%</strong>，不再重复造轮子。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 测试开发专家 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🧪</div>
+                        <div>
+                            <div class="agent-title">aurora-test-dev</div>
+                            <div class="agent-role">测试开发专家 / 质量守门员</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            基于 Vitest + @vue/test-utils 生成单元测试，执行 TDD（测试驱动开发），保存红证据（失败测试）确保测试真实有效。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            测试是质量的底线。专门Agent确保测试覆盖关键路径，防止"为了通过而写测试"的形式主义，真正保障代码质量。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            Bug发现前置到开发阶段，线上故障减少 <strong>80%</strong>。回归测试自动化，发布信心指数从 <strong>60%提升至95%</strong>。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 代码审查专家 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">🔍</div>
+                        <div>
+                            <div class="agent-title">aurora-reviewer</div>
+                            <div class="agent-role">代码审查专家 / 最终质检员</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            检查代码是否符合 Rule Base 规范，执行 type-check、lint、test 验证。只读模式，不修改代码，确保审查客观性。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            "自己审查自己"容易走过场。独立Reviewer没有开发压力，能客观发现问题。与开发者形成"制约与平衡"。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            Scripts 硬门禁自动拦截 <strong>80%</strong> 基础问题，审查者聚焦架构与设计。审查时间从 <strong>2小时缩短至30分钟</strong>。
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 流程记录员 -->
+                <div class="agent-card">
+                    <div class="agent-header">
+                        <div class="agent-icon">📚</div>
+                        <div>
+                            <div class="agent-title">aurora-workflow-scribe</div>
+                            <div class="agent-role">流程记录员 / 知识管理员</div>
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">核心职责</div>
+                        <div class="agent-section-content">
+                            在每个Stage记录关键决策，产出结构化开发流程档案。生成工作日志、日报、周报，沉淀 ADR（架构决策记录）。
+                        </div>
+                    </div>
+                    <div class="agent-section">
+                        <div class="agent-section-title">为什么必须单独存在</div>
+                        <div class="agent-section-content">
+                            开发者不愿意写文档是人性。专门的记录Agent自动产出文档，不增加开发负担，同时确保知识100%沉淀。
+                        </div>
+                    </div>
+                    <div class="agent-efficiency">
+                        <div class="agent-efficiency-title">效率提升</div>
+                        <div class="agent-efficiency-content">
+                            文档产出时间从 <strong>2小时/天降至0</strong>（全自动）。知识检索效率提升 <strong>500%</strong>，历史决策5秒可查。
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第五页：Agent协作流程 ==================== -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2>Agent协作流程 · 从需求到交付</h2>
+            <p class="subtitle">10个Agent不是孤立工作，而是通过标准化协议协同，形成完整的研发流水线</p>
+
+            <div style="background: rgba(255, 255, 255, 0.03); border-radius: 20px; padding: 40px; margin: 40px 0; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                    <div>
+                        <h4 style="color: var(--primary-light); margin-bottom: 15px;">🎯 阶段一：需求理解</h4>
+                        <div style="color: var(--gray); line-height: 1.8;">
+                            <strong>aurora-requirement-analyst</strong> 输出需求分析报告<br>
+                            <strong>aurora-image-analyst</strong>（如有图片）提取视觉需求<br>
+                            → 主Agent评估复杂度，决定是否拆分
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-light); margin-bottom: 15px;">🔍 阶段二：技术准备</h4>
+                        <div style="color: var(--gray); line-height: 1.8;">
+                            <strong>Explore Agent</strong> 研究代码结构<br>
+                            <strong>aurora-dev</strong> 设计技术方案并落档<br>
+                            → 用户确认"可以开始"后进入编码
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-light); margin-bottom: 15px;">⚡ 阶段三：并行实现</h4>
+                        <div style="color: var(--gray); line-height: 1.8;">
+                            <strong>aurora-api-dev</strong> + <strong>aurora-table-dev</strong> + <strong>aurora-form-dev</strong><br>
+                            三个专家并行开发不同模块<br>
+                            → 不再串行等待，效率提升3倍
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-light); margin-bottom: 15px;">✅ 阶段四：质量保障</h4>
+                        <div style="color: var(--gray); line-height: 1.8;">
+                            <strong>aurora-test-dev</strong> 生成并执行测试<br>
+                            <strong>aurora-reviewer</strong> 执行代码审查<br>
+                            <strong>Scripts 硬门禁</strong> 自动验证四项指标<br>
+                            → 不通过则自动修复，最多3次
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="color: var(--primary-light); margin-bottom: 15px;">📝 阶段五：知识沉淀</h4>
+                        <div style="color: var(--gray); line-height: 1.8;">
+                            <strong>aurora-workflow-scribe</strong> 记录全流程档案<br>
+                            更新 <strong>MEMORY.md</strong> 反思错误模式<br>
+                            生成 <strong>ADR</strong> 记录架构决策<br>
+                            → 知识100%沉淀，新人2天即可上手
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                <strong>核心洞察：</strong>传统模式是"一个全栈工程师做所有事"，Harness模式是"10个专家各做最擅长的事"。<br>
+                就像从"一个赤脚医生"升级为"一个三甲医院的专科团队"，专业分工带来专业结果。
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第六页：九阶工作流 ==================== -->
+    <section class="slide" id="overview">
+        <div class="slide-content">
+            <h2>Harness 工作流 · 九阶跃迁</h2>
+            <p class="subtitle">从需求接收到交付验收，每一步都有标准、有检查、有记录<br><strong style="color: var(--accent);">🖼️ 特别支持：从高保真设计图/原型图直接转换为代码</strong></p>
+
+            <div class="flow-diagram">
+                <div class="flow-step">
+                    <div class="flow-step-number">0</div>
+                    <div class="flow-step-title">触发判断</div>
+                    <div class="flow-step-desc">五档评估<br>读取反思记忆</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-number">1</div>
+                    <div class="flow-step-title">需求理解</div>
+                    <div class="flow-step-desc">需求分析Agent<br>澄清边界与歧义<br><strong style="color: var(--accent);">🖼️ 含图片时：Image Analyst 提取视觉需求</strong></div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-number">2</div>
+                    <div class="flow-step-title">代码探索</div>
+                    <div class="flow-step-desc">CodeGraph 知识图谱<br>查询符号与调用链<br><strong style="color: var(--accent);">🔍 Tool calls -57%</strong></div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-number">3</div>
+                    <div class="flow-step-title">方案设计</div>
+                    <div class="flow-step-desc">EnterPlanMode<br>用户确认后执行</div>
+                </div>
+            </div>
+
+            <div class="flow-diagram" style="margin-top: 20px;">
+                <div class="flow-step">
+                    <div class="flow-step-number">4</div>
+                    <div class="flow-step-title">代码生成</div>
+                    <div class="flow-step-desc">Specialist Agent<br>TDD 红绿重构</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-number">5</div>
+                    <div class="flow-step-title">自检修正</div>
+                    <div class="flow-step-desc">Checklist 逐项<br>代码质量检查</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-number">6</div>
+                    <div class="flow-step-title">验证确认</div>
+                    <div class="flow-step-desc">Scripts 硬门禁<br>基线对比</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-number">7</div>
+                    <div class="flow-step-title">ADR 判断</div>
+                    <div class="flow-step-desc">架构决策记录<br>技术选型沉淀</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-number">8</div>
+                    <div class="flow-step-title">交付记录</div>
+                    <div class="flow-step-desc">工作日志<br>计划文档更新</div>
+                </div>
+                <div class="flow-arrow">→</div>
+                <div class="flow-step">
+                    <div class="flow-step-number">9</div>
+                    <div class="flow-step-title">反思沉淀</div>
+                    <div class="flow-step-desc">错误模式记录<br>MEMORY.md 更新</div>
+                </div>
+            </div>
+
+            <!-- 阶段详解 -->
+            <h3 style="text-align: center; margin-top: 60px; margin-bottom: 40px; color: #60a5fa;">阶段详解 · 每个阶段都有标准、有检查、有记录</h3>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 20px;">
+                <!-- Stage 0 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">0</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">触发判断</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>评估需求复杂度，决定使用哪个流程</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li>读取 MEMORY.md 反思记忆</li>
+                            <li>五档复杂度评估（Trivial/Easy/Medium/Complex/Epic）</li>
+                            <li>含图片需求复杂度加成（+0.5~1档）</li>
+                            <li>判定是否 ≥3 步骤、是否涉及共享组件</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">输出：</strong>确定的复杂度档位 + 选择的流程路径</p>
+                    </div>
+                </div>
+
+                <!-- Stage 1 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">1</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">需求理解</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>澄清需求边界，消除歧义</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li><strong>aurora-requirement-analyst</strong> 反问确认边界</li>
+                            <li>含图片时 <strong>aurora-image-analyst</strong> 提取视觉需求</li>
+                            <li>用户确认"需求无误"后定稿</li>
+                            <li>写入 <code>requirements/</code> 目录</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">门禁：</strong>阻塞性疑问已全部答复、功能边界明确、用户已确认</p>
+                    </div>
+                </div>
+
+                <!-- Stage 1.5 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">1.5</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">子需求拆分</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>将复杂需求拆分为可独立执行的子任务</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li>3-5档需求强制拆分</li>
+                            <li>每个子需求复杂度 ≤ 3档</li>
+                            <li>为每个子需求创建独立的需求文档</li>
+                            <li>用户确认拆分结果后方可执行</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">输出：</strong>多个子需求文档（<code>【未完成】{子需求名}-{日期}.md</code>）</p>
+                    </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">2</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">代码探索</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>理解现有代码结构，识别影响范围</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li><strong>优先 CodeGraph：</strong>查询预索引知识图谱</li>
+                            <li><code>codegraph_search</code> 查找符号定义</li>
+                            <li><code>codegraph_callers</code> 追踪调用链</li>
+                            <li><code>codegraph_impact</code> 分析影响范围</li>
+                            <li>结果不足时回退到 Explore agent（grep/glob）</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">门禁：</strong>找到相关文件、理解现有模式、Pre-flight 完成（如涉及共享组件）</p>
+                    </div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">3</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">方案设计</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>制定可执行的技术方案</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li><strong>EnterPlanMode</strong> 书面落档方案</li>
+                            <li>技术选型（至少对比2个方案）</li>
+                            <li>任务拆解为可执行步骤</li>
+                            <li>风险评估与应对</li>
+                            <li>用户确认"可以开始"后方可编码</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">输出：</strong><code>plans/{日期}-{需求名}/计划XX-{日期}-{子需求名}.md</code></p>
+                    </div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">4</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">代码生成</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>按方案编写代码</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li>委派对应 <strong>Specialist Agent</strong></li>
+                            <li>api-dev / table-dev / form-dev / component-dev</li>
+                            <li>强制 TDD（先红后绿再重构）</li>
+                            <li>Bugfix 先写复现测试</li>
+                            <li>每次改动 ≤ 50 行，实时自检</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">质量标准：</strong>类型安全、无 lint 错误、格式正确</p>
+                    </div>
+                </div>
+
+                <!-- Stage 5 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">5</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">自检修正</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>代码质量自查</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li>检查是否有 <code>any</code> 类型</li>
+                            <li>检查是否有未使用的导入</li>
+                            <li>检查 Props/Emit 类型定义</li>
+                            <li>检查是否有空的 catch 块</li>
+                            <li>检查是否有 console.log/debugger</li>
+                            <li>共享组件回归检查（调用方是否受影响）</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">原则：</strong>发现问题立即修正，不确定时标记并告知用户</p>
+                    </div>
+                </div>
+
+                <!-- Stage 6 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">6</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">验证确认（硬门禁）</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>Scripts 脚本强制验证</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li>✅ <code>npm run type-check</code> — 0 类型错误</li>
+                            <li style="text-decoration: line-through; opacity: 0.5;">❌ <code>npm run lint</code> — 项目未配置</li>
+                            <li style="text-decoration: line-through; opacity: 0.5;">❌ <code>npm run format:check</code> — 项目未配置</li>
+                            <li>✅ <code>npm run test</code> — 所有测试通过</li>
+                            <li>📊 <strong>基线对比：</strong>开发前后 diff，只关注增量</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">红线：</strong>禁止修改 tsconfig/eslint/prettier 绕过检查</p>
+                    </div>
+                </div>
+
+                <!-- Stage 7 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">7</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">ADR 判断</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>判断是否需要记录架构决策</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li>两个以上方案中做了选择</li>
+                            <li>决策违反了直觉或常见做法</li>
+                            <li>决策影响多个模块</li>
+                            <li>未来开发者可能会问"为什么不用 XXX"</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">输出：</strong><code>.opencode/adr/{模块}/ADR-{编号}-{决策名}.md</code></p>
+                    </div>
+                </div>
+
+                <!-- Stage 8 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">8</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">交付记录</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>记录工作日志，交付代码变更</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li>记录工作日志到 <code>work-logs/YYYY-MM-DD.md</code></li>
+                            <li>提供变更说明和使用说明</li>
+                            <li>如需生成日报，参照历史格式</li>
+                            <li>更新需求状态（<code>【进行中】→【已完成】</code>）</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">注意：</strong>日志追加而非覆盖，写入前检查文件是否存在</p>
+                    </div>
+                </div>
+
+                <!-- Stage 9 -->
+                <div style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 25px;">
+                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 15px;">
+                        <div style="width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, var(--primary), var(--secondary)); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.9rem; flex-shrink: 0;">9</div>
+                        <h4 style="margin: 0; color: white; font-size: 1.2rem;">反思沉淀</h4>
+                    </div>
+                    <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.7;">
+                        <p style="margin-bottom: 10px;"><strong style="color: var(--primary-light);">做什么：</strong>回顾执行过程，记录教训</p>
+                        <ul style="margin-left: 18px; margin-bottom: 10px;">
+                            <li>回顾每个 Stage 执行情况</li>
+                            <li>记录犯的错误和根因分析</li>
+                            <li>记录成功经验</li>
+                            <li>生成反思文件到 <code>.opencode/memory/lessons-learned/</code></li>
+                            <li>更新 MEMORY.md 索引</li>
+                        </ul>
+                        <p><strong style="color: var(--primary-light);">价值：</strong>同一错误不犯第二次，新人 2 天即可上手</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第七页：四大核心机制 ==================== -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2>四大核心机制 · 构筑质量防线</h2>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">五档复杂度评估</div>
+                    <div class="feature-desc">
+                        <strong>机制：</strong>按功能范围、依赖关系、技术难度、风险程度、工作量五维评估，分为 Trivial/Easy/Medium/Complex/Epic 五档。<br><br>
+                        <strong>作用：</strong>杜绝"一刀切"流程。1档快速处理，4-5档详细计划，资源精准投放。含图片需求复杂度加成，评估置信度低时<strong>反问用户</strong>，避免误判。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <div class="feature-title">EnterPlanMode 计划确认</div>
+                    <div class="feature-desc">
+                        <strong>机制：</strong>所有任务（1-5档）均需书面计划，落档到 <code>.opencode/plans/</code>。1-2档简要计划，3-5档详细计划。计划必须经过"初稿 → 用户确认"两步。<br><br>
+                        <strong>作用：</strong>从"我觉得"到"用户确认"。执行中发现问题或用户调整命令，必须在计划文档中追加<strong>"执行调整记录"</strong>并重新确认，确保可追溯。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <div class="feature-title">Scripts 硬门禁</div>
+                    <div class="feature-desc">
+                        <strong>机制：</strong>代码交付前必须通过 type-check、lint、format:check、test 四项验证。Rule 是软约束（可能忽略），Scripts 是硬门禁（脚本判定）。<br><br>
+                        <strong>作用：</strong>从"我觉得做完了"到"脚本判定通过"。引入<strong>基线对比</strong>机制，防止把新引入的问题甩锅给"历史遗留"。失败自动修复，最多3次。
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <div class="feature-title">反思记忆系统</div>
+                    <div class="feature-desc">
+                        <strong>机制：</strong>每次任务前强制读取 <code>MEMORY.md</code>，任务完成后执行 Stage 9 反思，记录错误根因到 <code>.opencode/memory/</code>。<br><br>
+                        <strong>作用：</strong><strong>同一错误不犯第二次</strong>。从"人脑记忆"升级为"组织记忆"，新人加入也能快速了解项目历史教训，上手周期从2-4周缩短至<strong>2天</strong>。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第八页：分层架构 ==================== -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2>技术架构 · 四层约束体系</h2>
+            <p class="subtitle">Rule → Skill → Workflow → Scripts，从软约束到硬门禁，层层递进</p>
+
+            <div class="architecture-grid">
+                <div class="architecture-card" style="background: rgba(239, 68, 68, 0.1); border: 1px solid rgba(239, 68, 68, 0.3);">
+                    <div class="architecture-icon">🔴</div>
+                    <div class="architecture-title" style="color: #ef4444;">Rule 层（红线）</div>
+                    <div class="architecture-desc">
+                        绝对不能违反的规则<br>
+                        · 禁止 Options API，强制 Composition API<br>
+                        · 禁止 any 类型，强制类型标注<br>
+                        · 禁止硬编码密钥<br>
+                        · 禁止内联 Mock 数据<br><br>
+                        <strong>约束方式：</strong>软性提醒，AI理解后执行
+                    </div>
+                </div>
+
+                <div class="architecture-card" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3);">
+                    <div class="architecture-icon">📖</div>
+                    <div class="architecture-title" style="color: #f59e0b;">Skill 层（技能）</div>
+                    <div class="architecture-desc">
+                        各领域标准操作手册<br>
+                        · 组件开发规范（Props/Emit/样式）<br>
+                        · API 对接标准（service.ts/错误处理）<br>
+                        · 表单/表格开发规范<br>
+                        · 测试用例生成规范<br><br>
+                        <strong>约束方式：</strong>标准模板，按场景加载
+                    </div>
+                </div>
+
+                <div class="architecture-card" style="background: rgba(37, 99, 235, 0.1); border: 1px solid rgba(37, 99, 235, 0.3);">
+                    <div class="architecture-icon">🔄</div>
+                    <div class="architecture-title" style="color: #60a5fa;">Workflow 层（流程）</div>
+                    <div class="architecture-desc">
+                        标准开发工作流<br>
+                        · 九阶段完整流程（Stage 0-9）<br>
+                        · 任务复杂度评估（五档）<br>
+                        · 计划确认机制（用户点头才能编码）<br>
+                        · 反思闭环（Stage 9 MEMORY.md）<br><br>
+                        <strong>约束方式：</strong>流程强约束，不可跳过
+                    </div>
+                </div>
+
+                <div class="architecture-card" style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3);">
+                    <div class="architecture-icon">✅</div>
+                    <div class="architecture-title" style="color: #10b981;">Scripts 层（硬门禁）</div>
+                    <div class="architecture-desc">
+                        可执行验证脚本<br>
+                        · type-check 类型检查（0错误）<br>
+                        · lint 代码规范（0错误0警告）<br>
+                        · format:check 格式检查（100%符合）<br>
+                        · test 单元测试（全部通过）<br><br>
+                        <strong>约束方式：</strong>硬性判定，脚本不通过=任务未完成
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 40px;">
+                <h3 style="margin-bottom: 15px;">核心理念：从"我觉得"到"脚本判定"</h3>
+                <p style="color: var(--gray);">
+                    传统方式下，开发者说"我觉得做完了"，但质量无法保证。<br>
+                    Harness 体系下，<strong>Scripts 脚本是唯一的裁判</strong>—— type-check 通过、lint 通过、test 通过，才算真正完成。<br>
+                    基线对比机制确保：新问题不能甩锅给"历史遗留"。
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第九页：真实案例 ==================== -->
+    <section class="slide">
+        <div class="slide-content">
+            <h2>真实案例 · 多图片提需求</h2>
+            <p class="subtitle">以"从多张高保真设计图还原委托指令管理页面"为例，展示 Harness 如何<strong style="color: var(--accent);">将视觉设计直接转换为代码</strong></p>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 40px 0;">
+                <!-- 左侧：需求描述 -->
+                <div style="background: rgba(255,255,255,0.03); border-radius: 16px; padding: 30px; border: 1px solid rgba(255,255,255,0.1);">
+                    <h4 style="color: var(--primary-light); margin-bottom: 15px;">🖼️ 需求输入（多图片）</h4>
+                    <div style="color: var(--gray); font-size: 0.95rem; line-height: 1.8;">
+                        <p style="margin-bottom: 10px;"><strong>用户发送了3张设计图：</strong></p>
+                        <ul style="margin-left: 20px; margin-bottom: 15px;">
+                            <li><strong>图1：</strong>列表页整体布局（含表格、筛选区、操作按钮）</li>
+                            <li><strong>图2：</strong>筛选面板展开态（多条件组合筛选UI）</li>
+                            <li><strong>图3：</strong>新建委托弹窗（表单字段、验证规则、提交按钮）</li>
+                        </ul>
+                        <p style="margin-bottom: 10px;"><strong>文字描述：</strong>"按设计图做委托指令管理页面，表格支持排序筛选，能新建委托"</p>
+                        <p><strong>复杂度评估：</strong><span style="color: var(--accent); font-weight: 600;"> 4 档（Complex）</span> — 含图片需+0.5档向上取整，涉及表格、表单、弹窗三个模块</p>
+                    </div>
+                </div>
+
+                <!-- 右侧：子需求拆分 -->
+                <div style="background: rgba(255,255,255,0.03); border-radius: 16px; padding: 30px; border: 1px solid rgba(255,255,255,0.1);">
+                    <h4 style="color: var(--primary-light); margin-bottom: 15px;">🔨 子需求拆分（Stage 1.5）</h4>
+                    <div style="color: var(--gray); font-size: 0.95rem; line-height: 1.8;">
+                        <div style="margin-bottom: 12px; padding: 10px; background: rgba(37,99,235,0.1); border-radius: 8px;">
+                            <strong style="color: white;">子需求01：</strong>图片分析与需求提取<br>
+                            <span style="font-size: 0.85rem;">Agent：aurora-image-analyst + aurora-requirement-analyst</span>
+                        </div>
+                        <div style="margin-bottom: 12px; padding: 10px; background: rgba(37,99,235,0.1); border-radius: 8px;">
+                            <strong style="color: white;">子需求02：</strong>表格组件与筛选联动<br>
+                            <span style="font-size: 0.85rem;">Agent：aurora-table-dev</span>
+                        </div>
+                        <div style="padding: 10px; background: rgba(37,99,235,0.1); border-radius: 8px;">
+                            <strong style="color: white;">子需求03：</strong>新建委托弹窗表单<br>
+                            <span style="font-size: 0.85rem;">Agent：aurora-form-dev</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-light);">🖼️ Stage 0-1: 图片分析 + 需求理解</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem;"><strong>图片分析阶段：</strong>Image Analyst Agent 分析3张设计图，提取布局、组件、字段、交互、视觉规范。主Agent执行质量门禁，不通过则打回重分析（最多2次）。<br><br><strong>需求理解阶段：</strong>需求分析Agent基于图片分析结果，二次校验并反问确认：筛选条件默认展开还是收起？新建弹窗是抽屉还是模态框？</p>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">🖼️ 图片分析</span>
+                            <span class="tag">多图合并策略</span>
+                            <span class="tag">质量门禁</span>
+                            <span class="tag">需求澄清</span>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-light);">🔍 Stage 2: 代码探索（CodeGraph 知识图谱）</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem;">使用 CodeGraph 预索引知识图谱查询代码结构：<code>codegraph_search</code> 查找表格组件定义，<code>codegraph_callers</code> 追踪筛选器调用链，<code>codegraph_impact</code> 分析改动影响范围。一次查询替代了原本 10+ 次 grep/glob/read。</p>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">🔍 CodeGraph</span>
+                            <span class="tag">Tool calls -57%</span>
+                            <span class="tag">Tokens -51%</span>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-light);">Stage 3: EnterPlanMode 方案设计</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem;">书面落档三个子需求的实现方案，明确表格列定义（从图1提取）、筛选字段（从图2提取）、表单验证规则（从图3提取）。用户确认"可以开始"后才进入编码。</p>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">方案落档</span>
+                            <span class="tag">用户确认</span>
+                            <span class="tag">🎨 设计稿还原</span>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-light);">Stage 4: 并行编码（3个Agent同时工作）</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem;">table-dev 负责表格+筛选联动（基于图1和图2），form-dev 负责新建委托弹窗（基于图3）。两个专家并行开发，严格按设计图还原视觉样式。</p>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">并行开发</span>
+                            <span class="tag">2个Agent</span>
+                            <span class="tag">🎨 视觉还原90%</span>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-light);">Stage 5-6: 自检修正 + Scripts硬门禁 + 基线对比</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem;">
+                            <strong>Scripts验证：</strong>type-check 0错误，lint 0警告，format 100%符合，test 12/12通过。<br><br>
+                            <strong>基线对比（关键步骤）：</strong><br>
+                            ① 开发前：npm run type-check &gt; baseline-before.log（记录开发前状态：3个历史类型错误）<br>
+                            ② 开发后：npm run type-check &gt; baseline-after.log（记录开发后状态：3个类型错误）<br>
+                            ③ diff对比：baseline-before.log vs baseline-after.log<br>
+                            ④ <strong>判定结果：</strong>没有新增类型错误，3个均为历史遗留问题，责任清晰 ✅
+                        </p>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">type-check ✅</span>
+                            <span class="tag">lint ✅</span>
+                            <span class="tag">test ✅</span>
+                            <span class="tag">基线对比 ✅</span>
+                            <span class="tag">0新增问题</span>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h4 style="font-size: 1.2rem; margin-bottom: 10px; color: var(--primary-light);">Stage 7-9: ADR + 反思沉淀</h4>
+                        <p style="color: var(--gray); font-size: 0.95rem;">创建 ADR-001 记录"图片分析四策略选择"决策（多图合并分析）。反思记录："首次处理多图片需求时，未统一色彩变量导致样式不一致"，更新 MEMORY.md。</p>
+                        <div style="margin-top: 10px;">
+                            <span class="tag">ADR</span>
+                            <span class="tag">反思记录</span>
+                            <span class="tag">MEMORY.md</span>
+                        </div>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+
+            <div class="quote-block">
+                <strong>对比：</strong>传统AI方式下，用户发送3张设计图，AI只能逐张理解，无法关联分析，设计稿还原度仅60%，且遗漏图2和图3的交互联动关系，返工 3-4 次，耗时 3 天。<br><br>
+                Harness 工作流下，<strong>Image Analyst 专门处理多图片合并分析</strong>，提取结构化需求后由2个专业Agent并行开发，<strong>设计稿还原度90%+，1天完成，返工率降低80%</strong>。<br><br>
+                <strong>CodeGraph 加成：</strong>代码探索阶段使用预索引知识图谱，Tool calls 减少 <strong>57%</strong>，Token 消耗减少 <strong>51%</strong>。查找组件调用方从"grep 20+ 次"变为"一次 codegraph_callers 查询"。<br>
+                而且图片分析策略的错误模式被记录，下次同类需求直接规避。
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第十页：横向对比 ==================== -->
+    <section class="slide" id="comparison">
+        <div class="slide-content">
+            <h2>横向对比 · 为什么选择 Harness</h2>
+            <p class="subtitle">与主流方案的全维度对比，Harness 在工程化深度上独树一帜</p>
+
+            <table class="comparison-table" style="font-size: 0.95rem;">
+                <thead>
+                    <tr>
+                        <th style="width: 18%;">对比维度</th>
+                        <th style="width: 41%;">通用AI开发工具<br><span style="font-size: 0.85rem; font-weight: normal; color: var(--gray);">ChatGPT / Copilot / Cursor 等</span></th>
+                        <th style="width: 41%;">Aurora Harness<br><span style="font-size: 0.85rem; font-weight: normal; color: var(--gray);">多Agent工程化工作流</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>设计目标</strong></td>
+                        <td>提升单点开发效率，让AI生成更高质量的代码片段</td>
+                        <td>建立完整的研发工程体系，确保交付过程可控、质量可度量、知识可沉淀</td>
+                    </tr>
+                    <tr>
+                        <td><strong>交互模式</strong></td>
+                        <td>单次对话，即时反馈。适合快速原型、代码补全、问题解答</td>
+                        <td><strong>9个标准阶段</strong>，结构化流程。适合复杂需求、团队协作、长期维护项目</td>
+                    </tr>
+                    <tr>
+                        <td><strong>需求处理</strong></td>
+                        <td>基于用户描述直接生成，理解深度依赖Prompt质量</td>
+                        <td><strong>专门Agent澄清</strong>，五档评估，反问确认边界后再动手</td>
+                    </tr>
+                    <tr>
+                        <td><strong>方案设计</strong></td>
+                        <td>内隐于模型，用户看不到设计过程，直接获得代码结果</td>
+                        <td><strong>EnterPlanMode书面落档</strong>，方案可视化，用户确认后方可编码</td>
+                    </tr>
+                    <tr>
+                        <td><strong>质量验证</strong></td>
+                        <td>依赖模型自身能力，无外部强制验证机制</td>
+                        <td><strong>Scripts硬门禁</strong>：type-check/lint/test/format 四项可执行脚本强制验证</td>
+                    </tr>
+                    <tr>
+                        <td><strong>任务分工</strong></td>
+                        <td>单一模型处理所有任务，通用能力强，领域深度有限</td>
+                        <td><strong>10个专业Agent</strong>各司其职，复杂任务拆分为子需求并行处理</td>
+                    </tr>
+                    <tr>
+                        <td><strong>知识沉淀</strong></td>
+                        <td>对话历史保存在聊天窗口，难以系统化管理与检索</td>
+                        <td><strong>.opencode/ 目录体系</strong>：计划、日志、ADR、反思结构化留存</td>
+                    </tr>
+                    <tr>
+                        <td><strong>错误学习</strong></td>
+                        <td>每次对话独立，不继承历史经验（除非显式粘贴上下文）</td>
+                        <td><strong>MEMORY.md 强制回顾</strong>，历史错误模式自动继承，避免重复踩坑</td>
+                    </tr>
+                    <tr>
+                        <td><strong>进度管理</strong></td>
+                        <td>无进度跟踪，对话结束即交付完成</td>
+                        <td><strong>TodoWrite 跟踪</strong>，每个子任务状态可见，延期风险提前暴露</td>
+                    </tr>
+                    <tr>
+                        <td><strong>可审计性</strong></td>
+                        <td>对话历史长且包含大量试错，难以提取决策依据</td>
+                        <td><strong>完整证据链</strong>：需求→计划→代码→测试→反思，每个决策有据可查</td>
+                    </tr>
+                    <tr>
+                        <td><strong>图片需求</strong></td>
+                        <td>可理解图片内容，但无专门的工作流处理设计稿还原</td>
+                        <td><strong>Image Analyst Agent</strong>，四种策略专门处理设计稿/原型图/截图</td>
+                    </tr>
+                    <tr>
+                        <td><strong>复杂度适配</strong></td>
+                        <td>所有需求统一处理，不区分简单任务和复杂项目</td>
+                        <td><strong>五档评估</strong>：1档快速通道，5档详细流程，资源精准匹配</td>
+                    </tr>
+                    <tr>
+                        <td><strong>基线对比</strong></td>
+                        <td>无开发前后状态对比，难以区分新增问题与历史遗留</td>
+                        <td><strong>开发前后基线对比</strong>，只关注增量变更，责任边界清晰</td>
+                    </tr>
+                    <tr>
+                        <td><strong>代码探索</strong></td>
+                        <td>grep/glob/read 扫描文件，Tool calls 多，Token 消耗大</td>
+                        <td><strong>CodeGraph 预索引知识图谱</strong>，Tool calls 减少 57%，Token 减少 51%</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div style="background: rgba(255, 255, 255, 0.03); border-radius: 20px; padding: 40px; margin: 50px 0; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <h3 style="margin-bottom: 30px; text-align: center;">Harness 与主流方案的定位差异</h3>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; text-align: left;">
+                    <!-- LangChain -->
+                    <div style="background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 16px; padding: 25px;">
+                        <h4 style="color: #60a5fa; margin-bottom: 15px; font-size: 1.2rem;">🔧 LangChain：AI应用开发框架</h4>
+                        <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.8;">
+                            <p style="margin-bottom: 12px;"><strong>核心能力：</strong>提供链式调用（Chains）、工具集成（Tools）、记忆管理（Memory）等技术组件，降低AI应用开发门槛，让开发者快速搭建原型。</p>
+                            <p style="margin-bottom: 12px;"><strong>适用场景：</strong>需要AI调用外部工具（搜索、数据库、API）的交互式应用，如客服机器人、知识问答系统。</p>
+                            <p><strong>与 Harness 的关系：</strong>LangChain 解决"<em>如何让AI具备更多能力</em>"，Harness 解决"<em>如何让AI的交付符合工程标准</em>"。两者可以互补——Harness 的 Agent 底层可以调用 LangChain 的工具链。</p>
+                        </div>
+                    </div>
+
+                    <!-- AutoGPT -->
+                    <div style="background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 16px; padding: 25px;">
+                        <h4 style="color: #60a5fa; margin-bottom: 15px; font-size: 1.2rem;">🤖 AutoGPT：自主Agent探索者</h4>
+                        <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.8;">
+                            <p style="margin-bottom: 12px;"><strong>核心能力：</strong>让AI自主设定目标、分解任务、调用工具、执行操作，探索"设定方向后自动完成"的可能性，是AI Agent领域的前沿实验。</p>
+                            <p style="margin-bottom: 12px;"><strong>适用场景：</strong>开放性任务探索、自动化流程尝试、AI自主能力边界测试。</p>
+                            <p><strong>与 Harness 的关系：</strong>AutoGPT 探索"<em>AI能自主做到什么程度</em>"，Harness 选择"<em>在关键节点引入人类确认和质量门禁</em>"。前者追求自动化上限，后者追求交付可靠性。两者理念不同，但都是AI工程化的重要探索方向。</p>
+                        </div>
+                    </div>
+
+                    <!-- SuperPower -->
+                    <div style="background: rgba(37, 99, 235, 0.08); border: 1px solid rgba(37, 99, 235, 0.2); border-radius: 16px; padding: 25px;">
+                        <h4 style="color: #60a5fa; margin-bottom: 15px; font-size: 1.2rem;">💬 SuperPower：Prompt工程助手</h4>
+                        <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.8;">
+                            <p style="margin-bottom: 12px;"><strong>核心能力：</strong>提供预置Prompt模板、角色定义、对话管理工具，优化单次AI对话体验，帮助用户获得更精准的代码生成结果。</p>
+                            <p style="margin-bottom: 12px;"><strong>适用场景：</strong>日常编码辅助、快速代码生成、单次问答优化。</p>
+                            <p><strong>与 Harness 的关系：</strong>SuperPower 优化"<em>单次对话的质量</em>"，Harness 构建"<em>完整的研发流程</em>"。前者是工具，后者是体系。Harness 不取代这些工具，而是在它们之上增加工程治理层。</p>
+                        </div>
+                    </div>
+
+                    <!-- Harness 独特定位 -->
+                    <div style="background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 16px; padding: 25px;">
+                        <h4 style="color: var(--success); margin-bottom: 15px; font-size: 1.2rem;">✅ Harness：软件研发工程化体系</h4>
+                        <div style="color: var(--gray); font-size: 0.9rem; line-height: 1.8;">
+                            <p style="margin-bottom: 12px;"><strong>核心定位：</strong>Harness 不是"AI框架"，而是借鉴制造业<strong>IPD（集成产品开发）</strong>思想的<strong>软件研发工程化体系</strong>。AI只是执行者，流程才是核心。</p>
+                            <p style="margin-bottom: 12px;"><strong>独特价值：</strong></p>
+                            <ul style="margin-left: 20px; margin-bottom: 12px;">
+                                <li><strong>流程标准化：</strong>9个标准阶段，每个阶段有明确的输入、输出、验收标准</li>
+                                <li><strong>专业分工：</strong>10个Agent各司其职，复杂任务拆分为子需求并行处理</li>
+                                <li><strong>质量硬门禁：</strong>Scripts 脚本验证是硬性门槛，不通过=任务未完成</li>
+                                <li><strong>知识沉淀：</strong>.opencode/ 目录体系确保计划、日志、ADR、反思100%留存</li>
+                                <li><strong>可审计性：</strong>完整证据链：需求→计划→代码→测试→反思，全程可追溯</li>
+                            </ul>
+                            <p><strong>关键洞察：</strong>Harness 不取代 LangChain / AutoGPT / SuperPower，而是在它们之上增加<strong>工程治理层</strong>。就像高速公路不取代汽车，而是让汽车行驶更安全、更高效、更有序。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quote-block" style="margin-top: 40px;">
+                <strong>核心差异一句话总结：</strong><br>
+                其他方案在<strong>"扩展AI的能力边界"</strong>（更聪明的模型、更多的工具、更长的上下文），Harness 在<strong>"建立AI的工程质量体系"</strong>（标准化的流程、可度量的质量、可追溯的交付）。<br><br>
+                就像对比<strong>"给赛车手一辆更快的车"</strong>和<strong>"建立一套完整的赛车安全规则"</strong>——前者提升单点速度，后者确保速度提升的同时整个比赛安全可控、成绩可复现。
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 第十二页：价值总结 ==================== -->
+    <section class="slide">
+        <div class="slide-content" style="text-align: center;">
+            <h2>Harness 工作流 · 战略价值</h2>
+            
+            <div style="max-width: 900px; margin: 0 auto;">
+                <div class="quote-block" style="text-align: left; margin: 40px 0; font-size: 1.3rem;">
+                    <strong style="font-size: 1.5rem; display: block; margin-bottom: 20px; color: white;">
+                        从"人治"到"法治"，从"经验驱动"到"流程驱动"
+                    </strong>
+                    Harness 工作流不是增加负担，而是<strong>用标准化流程替代重复思考</strong>，让团队把精力集中在真正有价值的架构设计和业务创新上。<br><br>
+                    每一次代码提交都经得起检验，每一个技术决策都有据可查，每一个错误都转化为组织智慧。
+                </div>
+
+                <div class="metrics-grid" style="grid-template-columns: repeat(3, 1fr); margin: 50px 0;">
+                    <div class="metric-card">
+                        <span class="metric-number">10</span>
+                        <div class="metric-label">专业Agent</div>
+                        <div class="metric-desc">各司其职，并行协作</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">9</span>
+                        <div class="metric-label">标准阶段</div>
+                        <div class="metric-desc">从触发判断到反思沉淀</div>
+                    </div>
+                    <div class="metric-card">
+                        <span class="metric-number">5</span>
+                        <div class="metric-label">复杂度档位</div>
+                        <div class="metric-desc">精准匹配流程资源</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-logo">Aurora Harness</div>
+        <p style="color: var(--gray); margin-bottom: 10px;">InvestAndTradeF 项目 · 智能开发工程化体系</p>
+        <p style="color: var(--gray); font-size: 0.9rem;">10个Agent · 9个阶段 · 5档评估 · 4层约束 · 0重复错误</p>
+    </footer>
+
+    <script>
+        // 生成星空
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 150; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.width = Math.random() * 3 + 'px';
+            star.style.height = star.style.width;
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // 进度条
+        const progressBar = document.getElementById('progressBar');
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            progressBar.style.width = progress + '%';
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

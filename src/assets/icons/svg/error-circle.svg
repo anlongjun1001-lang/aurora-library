@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>1.通用/2.icon/反馈/正确</title>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FAFBFD" offset="0%"></stop>
+            <stop stop-color="#F2F5F9" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="后台" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1-1银行间交易" transform="translate(-1702, -65)">
+            <g id="层叠-3" transform="translate(1694, 60)">
+                <g id="1.通用/2.icon/反馈/正确" transform="translate(8, 5)">
+                    <rect id="矩形" fill="#FFFFFF" opacity="0" x="0" y="0" width="16" height="16"></rect>
+                    <path d="M8,1 C11.8659932,1 15,4.13400675 15,8 C15,11.8659932 11.8659932,15 8,15 C4.13400675,15 1,11.8659932 1,8 C1,4.13400675 4.13400675,1 8,1 Z M8.00943341,10.25 C7.52618425,10.25 7.13443341,10.6417508 7.13443341,11.125 C7.13443341,11.6082492 7.52618425,12 8.00943341,12 C8.49268256,12 8.88443341,11.6082492 8.88443341,11.125 C8.88443341,10.6417508 8.49268256,10.25 8.00943341,10.25 Z M8.00943341,4 C7.59521985,4 7.25943341,4.33578644 7.25943341,4.75 L7.25943341,8.26728568 C7.25943341,8.68149925 7.59521985,9.01728568 8.00943341,9.01728568 C8.42364697,9.01728568 8.75943341,8.68149925 8.75943341,8.26728568 L8.75943341,4.75 C8.75943341,4.33578644 8.42364697,4 8.00943341,4 Z" id="形状结合" fill="#FF092A"></path>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

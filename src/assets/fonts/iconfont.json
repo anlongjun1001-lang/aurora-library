@@ -1,0 +1,415 @@
+{
+  "id": "1781143924014",
+  "name": "iconfont",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "1781143924014",
+      "name": "add",
+      "font_class": "add",
+      "unicode": "e900",
+      "unicode_decimal": 59648
+    },
+    {
+      "icon_id": "1781143924015",
+      "name": "adduser",
+      "font_class": "adduser",
+      "unicode": "e901",
+      "unicode_decimal": 59649
+    },
+    {
+      "icon_id": "1781143924016",
+      "name": "arrow-d",
+      "font_class": "arrow-d",
+      "unicode": "e902",
+      "unicode_decimal": 59650
+    },
+    {
+      "icon_id": "1781143924017",
+      "name": "arrow-double-left",
+      "font_class": "arrow-double-left",
+      "unicode": "e903",
+      "unicode_decimal": 59651
+    },
+    {
+      "icon_id": "1781143924018",
+      "name": "arrow-double-right",
+      "font_class": "arrow-double-right",
+      "unicode": "e904",
+      "unicode_decimal": 59652
+    },
+    {
+      "icon_id": "1781143924019",
+      "name": "arrow-down",
+      "font_class": "arrow-down",
+      "unicode": "e905",
+      "unicode_decimal": 59653
+    },
+    {
+      "icon_id": "1781143924020",
+      "name": "arrow-l",
+      "font_class": "arrow-l",
+      "unicode": "e906",
+      "unicode_decimal": 59654
+    },
+    {
+      "icon_id": "1781143924021",
+      "name": "arrow-left",
+      "font_class": "arrow-left",
+      "unicode": "e907",
+      "unicode_decimal": 59655
+    },
+    {
+      "icon_id": "1781143924022",
+      "name": "arrow-r",
+      "font_class": "arrow-r",
+      "unicode": "e908",
+      "unicode_decimal": 59656
+    },
+    {
+      "icon_id": "1781143924023",
+      "name": "arrow-right",
+      "font_class": "arrow-right",
+      "unicode": "e909",
+      "unicode_decimal": 59657
+    },
+    {
+      "icon_id": "1781143924024",
+      "name": "arrow-u",
+      "font_class": "arrow-u",
+      "unicode": "e90a",
+      "unicode_decimal": 59658
+    },
+    {
+      "icon_id": "1781143924025",
+      "name": "arrow-up",
+      "font_class": "arrow-up",
+      "unicode": "e90b",
+      "unicode_decimal": 59659
+    },
+    {
+      "icon_id": "1781143924026",
+      "name": "authorize",
+      "font_class": "authorize",
+      "unicode": "e90c",
+      "unicode_decimal": 59660
+    },
+    {
+      "icon_id": "1781143924027",
+      "name": "automatic",
+      "font_class": "automatic",
+      "unicode": "e90d",
+      "unicode_decimal": 59661
+    },
+    {
+      "icon_id": "1781143924028",
+      "name": "brush",
+      "font_class": "brush",
+      "unicode": "e90e",
+      "unicode_decimal": 59662
+    },
+    {
+      "icon_id": "1781143924029",
+      "name": "calendar",
+      "font_class": "calendar",
+      "unicode": "e90f",
+      "unicode_decimal": 59663
+    },
+    {
+      "icon_id": "1781143924030",
+      "name": "cancel-order",
+      "font_class": "cancel-order",
+      "unicode": "e910",
+      "unicode_decimal": 59664
+    },
+    {
+      "icon_id": "1781143924031",
+      "name": "cart-minu",
+      "font_class": "cart-minu",
+      "unicode": "e911",
+      "unicode_decimal": 59665
+    },
+    {
+      "icon_id": "1781143924032",
+      "name": "chart-search",
+      "font_class": "chart-search",
+      "unicode": "e912",
+      "unicode_decimal": 59666
+    },
+    {
+      "icon_id": "1781143924033",
+      "name": "check",
+      "font_class": "check",
+      "unicode": "e913",
+      "unicode_decimal": 59667
+    },
+    {
+      "icon_id": "1781143924034",
+      "name": "chgrole",
+      "font_class": "chgrole",
+      "unicode": "e914",
+      "unicode_decimal": 59668
+    },
+    {
+      "icon_id": "1781143924035",
+      "name": "clear",
+      "font_class": "clear",
+      "unicode": "e915",
+      "unicode_decimal": 59669
+    },
+    {
+      "icon_id": "1781143924036",
+      "name": "close",
+      "font_class": "close",
+      "unicode": "e916",
+      "unicode_decimal": 59670
+    },
+    {
+      "icon_id": "1781143924037",
+      "name": "collapse",
+      "font_class": "collapse",
+      "unicode": "e917",
+      "unicode_decimal": 59671
+    },
+    {
+      "icon_id": "1781143924038",
+      "name": "connect",
+      "font_class": "connect",
+      "unicode": "e918",
+      "unicode_decimal": 59672
+    },
+    {
+      "icon_id": "1781143924039",
+      "name": "correct",
+      "font_class": "correct",
+      "unicode": "e919",
+      "unicode_decimal": 59673
+    },
+    {
+      "icon_id": "1781143924040",
+      "name": "delete",
+      "font_class": "delete",
+      "unicode": "e91a",
+      "unicode_decimal": 59674
+    },
+    {
+      "icon_id": "1781143924041",
+      "name": "deluser",
+      "font_class": "deluser",
+      "unicode": "e91b",
+      "unicode_decimal": 59675
+    },
+    {
+      "icon_id": "1781143924042",
+      "name": "edit",
+      "font_class": "edit",
+      "unicode": "e91c",
+      "unicode_decimal": 59676
+    },
+    {
+      "icon_id": "1781143924043",
+      "name": "entrustedInfo",
+      "font_class": "entrustedInfo",
+      "unicode": "e91d",
+      "unicode_decimal": 59677
+    },
+    {
+      "icon_id": "1781143924044",
+      "name": "expand",
+      "font_class": "expand",
+      "unicode": "e91e",
+      "unicode_decimal": 59678
+    },
+    {
+      "icon_id": "1781143924045",
+      "name": "external-link",
+      "font_class": "external-link",
+      "unicode": "e91f",
+      "unicode_decimal": 59679
+    },
+    {
+      "icon_id": "1781143924046",
+      "name": "funnel",
+      "font_class": "funnel",
+      "unicode": "e920",
+      "unicode_decimal": 59680
+    },
+    {
+      "icon_id": "1781143924047",
+      "name": "grid-list",
+      "font_class": "grid-list",
+      "unicode": "e921",
+      "unicode_decimal": 59681
+    },
+    {
+      "icon_id": "1781143924048",
+      "name": "info-circle",
+      "font_class": "info-circle",
+      "unicode": "e922",
+      "unicode_decimal": 59682
+    },
+    {
+      "icon_id": "1781143924049",
+      "name": "info-o",
+      "font_class": "info-o",
+      "unicode": "e923",
+      "unicode_decimal": 59683
+    },
+    {
+      "icon_id": "1781143924050",
+      "name": "manual",
+      "font_class": "manual",
+      "unicode": "e924",
+      "unicode_decimal": 59684
+    },
+    {
+      "icon_id": "1781143924051",
+      "name": "match",
+      "font_class": "match",
+      "unicode": "e925",
+      "unicode_decimal": 59685
+    },
+    {
+      "icon_id": "1781143924052",
+      "name": "message",
+      "font_class": "message",
+      "unicode": "e926",
+      "unicode_decimal": 59686
+    },
+    {
+      "icon_id": "1781143924053",
+      "name": "ongoing",
+      "font_class": "ongoing",
+      "unicode": "e927",
+      "unicode_decimal": 59687
+    },
+    {
+      "icon_id": "1781143924054",
+      "name": "place-order",
+      "font_class": "place-order",
+      "unicode": "e928",
+      "unicode_decimal": 59688
+    },
+    {
+      "icon_id": "1781143924055",
+      "name": "power",
+      "font_class": "power",
+      "unicode": "e929",
+      "unicode_decimal": 59689
+    },
+    {
+      "icon_id": "1781143924056",
+      "name": "question",
+      "font_class": "question",
+      "unicode": "e92a",
+      "unicode_decimal": 59690
+    },
+    {
+      "icon_id": "1781143924057",
+      "name": "refresh",
+      "font_class": "refresh",
+      "unicode": "e92b",
+      "unicode_decimal": 59691
+    },
+    {
+      "icon_id": "1781143924058",
+      "name": "search",
+      "font_class": "search",
+      "unicode": "e92c",
+      "unicode_decimal": 59692
+    },
+    {
+      "icon_id": "1781143924059",
+      "name": "selectAll",
+      "font_class": "selectAll",
+      "unicode": "e92d",
+      "unicode_decimal": 59693
+    },
+    {
+      "icon_id": "1781143924060",
+      "name": "storage",
+      "font_class": "storage",
+      "unicode": "e92e",
+      "unicode_decimal": 59694
+    },
+    {
+      "icon_id": "1781143924061",
+      "name": "strata",
+      "font_class": "strata",
+      "unicode": "e92f",
+      "unicode_decimal": 59695
+    },
+    {
+      "icon_id": "1781143924062",
+      "name": "swap-outlined",
+      "font_class": "swap-outlined",
+      "unicode": "e930",
+      "unicode_decimal": 59696
+    },
+    {
+      "icon_id": "1781143924063",
+      "name": "switch",
+      "font_class": "switch",
+      "unicode": "e931",
+      "unicode_decimal": 59697
+    },
+    {
+      "icon_id": "1781143924064",
+      "name": "table-sort-asc",
+      "font_class": "table-sort-asc",
+      "unicode": "e932",
+      "unicode_decimal": 59698
+    },
+    {
+      "icon_id": "1781143924065",
+      "name": "table-sort-desc",
+      "font_class": "table-sort-desc",
+      "unicode": "e933",
+      "unicode_decimal": 59699
+    },
+    {
+      "icon_id": "1781143924066",
+      "name": "time",
+      "font_class": "time",
+      "unicode": "e934",
+      "unicode_decimal": 59700
+    },
+    {
+      "icon_id": "1781143924067",
+      "name": "toggle",
+      "font_class": "toggle",
+      "unicode": "e935",
+      "unicode_decimal": 59701
+    },
+    {
+      "icon_id": "1781143924068",
+      "name": "transfer",
+      "font_class": "transfer",
+      "unicode": "e936",
+      "unicode_decimal": 59702
+    },
+    {
+      "icon_id": "1781143924069",
+      "name": "tree-structure",
+      "font_class": "tree-structure",
+      "unicode": "e937",
+      "unicode_decimal": 59703
+    },
+    {
+      "icon_id": "1781143924070",
+      "name": "user",
+      "font_class": "user",
+      "unicode": "e938",
+      "unicode_decimal": 59704
+    },
+    {
+      "icon_id": "1781143924071",
+      "name": "userForward",
+      "font_class": "userForward",
+      "unicode": "e939",
+      "unicode_decimal": 59705
+    }
+  ]
+}

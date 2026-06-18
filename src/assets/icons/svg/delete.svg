@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>编组</title>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FAFBFD" offset="0%"></stop>
+            <stop stop-color="#F2F5F9" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="后台" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1-2鼠标悬浮、右击" transform="translate(-760, -122)">
+            <g id="编组" transform="translate(190, 60)">
+                <g transform="translate(30, 52)" id="筛选条件-已选项">
+                    <g transform="translate(0, 2)">
+                        <g transform="translate(440, 0)">
+                            <g transform="translate(4, 4)">
+                                <g id="层叠" transform="translate(8, 2)">
+                                    <g id="编组" transform="translate(88, 2)">
+                                        <rect id="矩形" fill="#FFFFFF" opacity="0" x="0" y="0" width="16" height="16"></rect>
+                                        <path d="M12.9535173,3.05089933 C13.2464105,3.34379255 13.2464105,3.81866628 12.9535173,4.1115595 L9.06286847,8.00191372 L12.9535173,11.8928571 C13.2464105,12.1857503 13.2464105,12.660624 12.9535173,12.9535173 C12.660624,13.2464105 12.1857503,13.2464105 11.8928571,12.9535173 L8.0022083,9.06257389 L4.1115595,12.9535173 C3.81866628,13.2464105 3.34379255,13.2464105 3.05089933,12.9535173 C2.75800611,12.660624 2.75800611,12.1857503 3.05089933,11.8928571 L6.94154812,8.00191372 L3.05089933,4.1115595 C2.75800611,3.81866628 2.75800611,3.34379255 3.05089933,3.05089933 C3.34379255,2.75800611 3.81866628,2.75800611 4.1115595,3.05089933 L8.0022083,6.94125355 L11.8928571,3.05089933 C12.1857503,2.75800611 12.660624,2.75800611 12.9535173,3.05089933 Z" id="路径" fill="#C1C4C8"></path>
+                                    </g>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

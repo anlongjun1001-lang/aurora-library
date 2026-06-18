@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="16px" viewBox="0 0 16 16" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>1.通用/2.icon/箭头/向下</title>
+    <defs>
+        <linearGradient x1="50%" y1="0%" x2="50%" y2="100%" id="linearGradient-1">
+            <stop stop-color="#FAFBFD" offset="0%"></stop>
+            <stop stop-color="#F2F5F9" offset="100%"></stop>
+        </linearGradient>
+    </defs>
+    <g id="后台" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="1-2鼠标悬浮、右击" transform="translate(-1641, -774)">
+            <g id="编组备份-19" transform="translate(1235, 466)">
+                <g id="编组-9" transform="translate(328, 304)">
+                    <g id="1.通用/2.icon/箭头/向下" transform="translate(78, 4)">
+                        <rect id="矩形" fill="#FFFFFF" opacity="0" x="0" y="0" width="16" height="16"></rect>
+                        <path d="M5.20474109,3.23503139 C5.48914987,2.93389268 5.9638299,2.9203304 6.26496861,3.20473918 L10.7649686,7.45473918 C11.0783451,7.75070584 11.0783451,8.24929224 10.7649686,8.54525891 L6.26496861,12.7952589 C5.9638299,13.0796677 5.48914987,13.0661054 5.20474109,12.7649667 C4.92033231,12.463828 4.9338946,11.989148 5.23503331,11.7047392 L9.15800096,7.99999713 L5.23503331,4.29525891 C4.96127085,4.03670547 4.92517485,3.62090307 5.13455497,3.32118947 L5.20474109,3.23503139 Z" id="路径" fill="#C1C4C8" transform="translate(8, 8) rotate(-270) translate(-8, -8)"></path>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+</svg>

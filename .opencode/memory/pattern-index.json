@@ -1,0 +1,84 @@
+{
+  "version": "1.0",
+  "last_updated": "2026-06-05",
+  "description": "可复用实现模式索引，用于指导新任务的方案设计",
+
+  "patterns": [
+    {
+      "id": "websocket-table",
+      "name": "WebSocket 实时数据表格",
+      "category": "table",
+      "applicable_when": [
+        "需求涉及实时推送数据到表格",
+        "数据更新频率 > 1次/秒",
+        "表格需要展示动态变化的数据（如价格、数量）"
+      ],
+      "not_applicable_when": [
+        "静态数据展示",
+        "数据更新频率 < 1次/分钟",
+        "不需要实时高亮更新"
+      ],
+      "reference_task": "20260605-1430-market-table",
+      "implementation": {
+        "composable": "useWebSocketTable",
+        "location": "src/composables/useWebSocketTable.ts",
+        "key_features": [
+          "WebSocket 连接管理（连接、重连、心跳）",
+          "数据 throttle（防渲染过载）",
+          "哨兵行分页（大数据量处理）",
+          "自动 unsubscribe（内存泄漏防护）"
+        ]
+      },
+      "alternatives": [
+        {
+          "name": "轮询表格",
+          "when": "WebSocket 不可用或数据更新频率低",
+          "trade_offs": "实现简单但实时性差，服务器压力大"
+        }
+      ],
+      "status": "active",
+      "superseded_by": null
+    },
+    {
+      "id": "sortfilter-header",
+      "name": "表头内排序筛选",
+      "category": "table",
+      "applicable_when": [
+        "表格列多，需要局部排序和筛选",
+        "不适合顶部大筛选区的场景"
+      ],
+      "not_applicable_when": [
+        "筛选条件复杂（多字段组合）",
+        "需要保存复杂筛选模板"
+      ],
+      "reference_task": null,
+      "implementation": {
+        "component": "SortFilterHeaderCell",
+        "location": "src/components/aurora-ui/table/SortFilterHeaderCell.vue",
+        "key_features": [
+          "表头点击排序",
+          "表头下拉筛选",
+          "排序状态持久化到 URL"
+        ]
+      },
+      "alternatives": [],
+      "status": "active",
+      "superseded_by": null
+    }
+  ],
+
+  "categories": {
+    "table": {
+      "description": "表格相关模式",
+      "patterns": ["websocket-table", "sortfilter-header"]
+    },
+    "form": {
+      "description": "表单相关模式",
+      "patterns": []
+    },
+    "api": {
+      "description": "API 对接模式",
+      "patterns": []
+    }
+  }
+}
